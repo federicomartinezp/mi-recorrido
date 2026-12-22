@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>El recorrido de Fede</title>
+<meta name="claude:search" content="Portfolio personal animado con scroll de Federico Martínez Peterlin. Un personaje recorre un mapa isométrico minimalista en 3D: La Plata, la Cámara de Diputados, Tecnópolis un tráiler educativo que viaja por la Argentina, la pandemia con una granja de impresoras 3D, cursos en Moodle, escuelas de Neuquén y trabajos para comercios. Se avanza deslizando la página; cada parada tiene una tarjeta corta con el trabajo realizado. Currículum interactivo, scrollytelling, CV animado.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<canvas id="mundo" aria-hidden="true"></canvas>
+<div id="etiquetas" aria-hidden="true"></div>
+<div id="visor" aria-hidden="true"><i></i><i></i><i></i><i></i><b>REC <span id="tc">00:00</span></b></div>
+
+<header>
+  <a href="#inicio">Federico Martínez Peterlin</a>
+  <nav aria-label="Paradas">
+    <a href="#teatro">La Plata</a>
+    <a href="#diputados">Diputados</a>
+    <a href="#tecnopolis">Tecnópolis</a>
+    <a href="#educlab">EducLab</a>
+    <a href="#patagonia">Argentina</a>
+    <a href="#pandemia">Pandemia</a>
+    <a href="#moodle">Moodle</a>
+    <a href="#neuquen">Neuquén</a>
+    <a href="#comercios">Hoy</a>
+  </nav>
+</header>
+
+<main>
+  <!-- --alto = cuánto scroll dura cada parada -->
+  <section id="inicio" style="--alto:150">
+    <div class="portada">
+      <h1>Federico Martínez Peterlin</h1>
+      <p>Soy realizador audiovisual y especialista en <span style="white-space:nowrap">e-learning</span>. Me recibí de profesor y licenciado en Artes Audiovisuales en la Universidad Nacional de La Plata, y de ahí salí a trabajar.</p>
+      <p class="baja">Deslizá para acompañarme
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+    </div>
+  </section>
+
+  <section id="teatro" style="--alto:190">
+    <article>
+      <p class="cuando">La Plata, 2010 a 2014</p>
+      <h2>Teatro Argentino</h2>
+      <p>Estudio iluminación en el teatro y grabo shows, documentales y cortos. Hago cámara, jefatura de cámaras y dirección de fotografía.</p>
+    </article>
+  </section>
+
+  <section id="parque" style="--alto:190">
+    <article>
+      <p class="cuando">La Plata, 2010 a 2014</p>
+      <h2>Parque Saavedra</h2>
+      <p>Salgo a registrar la cultura de la ciudad y después la monto: elijo las tomas, corto y sincronizo el sonido.</p>
+      <div class="montaje" aria-hidden="true">
+        <span style="flex:3;background:#2f45e0"></span><span style="flex:2;background:#ffc83d"></span><span style="flex:4;background:#e8432e"></span><span style="flex:2;background:#2f45e0"></span>
+        <svg id="onda" viewBox="0 0 300 30" preserveAspectRatio="none"></svg>
+        <b id="cabezal"></b>
+      </div>
+    </article>
+  </section>
+
+  <section id="diputados" style="--alto:220">
+    <article>
+      <p class="cuando">Buenos Aires, 2016</p>
+      <h2>Cámara de Diputados</h2>
+      <p>Grabo y edito entrevistas a diputados y coberturas institucionales para la Vicepresidencia de la Cámara.</p>
+    </article>
+  </section>
+
+  <section id="tecnopolis" style="--alto:620">
+    <article>
+      <p class="cuando">Buenos Aires, 2017</p>
+      <h2>Tecnópolis</h2>
+      <p>Tengo a cargo el laboratorio multimedia de Infinito por Descubrir. Recibo escuelas y probamos todo:</p>
+      <ol id="lista"></ol>
+    </article>
+  </section>
+
+  <section id="educlab" style="--alto:320">
+    <article>
+      <p class="cuando">Educar Sociedad del Estado, 2017 a 2019</p>
+      <h2>EducLab</h2>
+      <p>Un laboratorio con forma de food truck. Viajamos con impresoras 3D, lentes de realidad virtual y robots, y grabamos videos en stop motion.</p>
+    </article>
+  </section>
+
+  <section id="patagonia" style="--alto:165">
+    <article class="corta"><h2>Patagonia</h2><p>Chubut y San Martín de los Andes.</p></article>
+  </section>
+  <section id="cuyo" style="--alto:165">
+    <article class="corta"><h2>Cuyo y Córdoba</h2><p>Mendoza, San Juan y Córdoba.</p></article>
+  </section>
+  <section id="norte" style="--alto:175">
+    <article class="corta"><h2>Del norte al mar</h2><p>Jujuy, Misiones, Corrientes y Pinamar.</p></article>
+  </section>
+
+  <section id="pandemia" style="--alto:240">
+    <article>
+      <p class="cuando">Marzo de 2020</p>
+      <h2>Llega la pandemia</h2>
+      <p>Se cortan los viajes y las escuelas cierran. El EducLab frena y vuelvo a Buenos Aires, a Educar.</p>
+    </article>
+  </section>
+
+  <section id="mascaras" style="--alto:240">
+    <article>
+      <p class="cuando">Educar Sociedad del Estado, 2020</p>
+      <h2>Máscaras para salud</h2>
+      <p>Las impresoras 3D cambian de trabajo. Las juntamos en una granja y producimos máscaras faciales para el personal de salud.</p>
+    </article>
+  </section>
+
+  <section id="compus" style="--alto:240">
+    <article>
+      <p class="cuando">Educar Sociedad del Estado, 2020</p>
+      <h2>Compus que vuelven a andar</h2>
+      <p>En otra área de la empresa recupero y arreglo computadoras: las abro, cambio lo que falla y las dejo listas para usar.</p>
+    </article>
+  </section>
+
+  <section id="moodle" style="--alto:300">
+    <article>
+      <p class="cuando">Desde casa, 2020 y 2021</p>
+      <h2>Cursos en Moodle</h2>
+      <p>Armo aulas virtuales para el Plan Juana Manso y cursos para la comunidad. Maqueto los contenidos y hago infografías interactivas con Figma, Genially, H5P y Articulate 360.</p>
+    </article>
+  </section>
+
+  <section id="neuquen" style="--alto:260">
+    <article>
+      <p class="cuando">Neuquén, 2022 a 2024</p>
+      <h2>Cursos a distancia</h2>
+      <p>Me mudo a Neuquén y sigo con Moodle. Diseño cursos para Fundación Bancar y armo aulas para Campus Gett.</p>
+    </article>
+  </section>
+
+  <section id="escuelas" style="--alto:340">
+    <article>
+      <p class="cuando">Neuquén</p>
+      <h2>Profe de robótica</h2>
+      <p>Enseño robótica y multimedia en el colegio San Agustín, informática en Virgen de Luján y robótica en la escuela Prodigy.</p>
+    </article>
+  </section>
+
+  <section id="capacitaciones" style="--alto:250">
+    <article>
+      <p class="cuando">Fundación Enseñá por Argentina, dos años</p>
+      <h2>Tutor regional y talleres STEAM</h2>
+      <p>Acompaño a docentes de la región como tutor y doy talleres de robótica en Rincón de los Sauces, Añelo, San Patricio, Piedra del Águila y Bahía Blanca.</p>
+    </article>
+  </section>
+
+  <section id="smarteam" style="--alto:260">
+    <article>
+      <p class="cuando">A distancia, desde 2026</p>
+      <h2>Smarteam</h2>
+      <p>Creo actividades en Scratch y micro:bit para la Fundación FIFA, además de videojuegos y videos educativos.</p>
+    </article>
+  </section>
+
+  <section id="comercios" style="--alto:420">
+    <article>
+      <p class="cuando">Hoy</p>
+      <h2>Webs, anuncios y apps</h2>
+      <dl>
+        <dt>Web</dt><dd><a href="https://www.drysur.com.ar" target="_blank" rel="noopener">Constructora Drysur</a> y el juego <a href="https://creared.org/sodio/" target="_blank" rel="noopener">¡Alerta Sodio!</a> para Crea</dd>
+        <dt>Google Ads</dt><dd>Drysur y Clínica Odontológica Cenit</dd>
+        <dt>Meta Ads</dt><dd>Crea y Centro de Ciencias Confluencia</dd>
+        <dt>Apps</dt><dd>Mueblería Mapell y gestión de envíos para Cotillón Rulito</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section id="contacto" style="--alto:150">
+    <article>
+      <h2>¿Trabajamos juntos?</h2>
+      <p>Gracias por acompañarme hasta acá. Escribime por LinkedIn o mirá otros trabajos en mi portfolio.</p>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/federico-creativo-digital" target="_blank" rel="noopener">Escribirme</a>
+        <a href="https://oz-blue.vercel.app" target="_blank" rel="noopener">Ver portfolio</a>
+        <a href="#inicio">Volver al inicio</a>
+      </p>
+    </article>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/piezas.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/pandemia.js"></script>
+<script src="js/neuquen.js"></script>
+<script src="js/recorrido.js"></script>
+</body>
+</html>
