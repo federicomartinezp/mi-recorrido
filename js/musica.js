@@ -1,12 +1,12 @@
 /* Música original: lofi con melodía de 8 bits. Se genera en el navegador, no hay archivo de audio. */
-const NEGRA = 60 / 78, PASO = NEGRA / 4;
+const NEGRA = 60 / 92, PASO = NEGRA / 4;
 
 function pista(ctx) {
   const hz = m => 440 * 2 ** ((m - 69) / 12);
   const nodo = (tipo, ps = {}) => { const n = ctx['create' + tipo](); for (const k in ps) n[k] instanceof AudioParam ? n[k].value = ps[k] : n[k] = ps[k]; return n; };
   const cadena = (...ns) => { ns.reduce((a, b) => (a.connect(b), b)); return ns[0]; };
 
-  const volumen = nodo('Gain', { gain: 0 }), tono = nodo('BiquadFilter', { type: 'lowpass', frequency: 5200, Q: .4 });
+  const volumen = nodo('Gain', { gain: 0 }), tono = nodo('BiquadFilter', { type: 'lowpass', frequency: 6500, Q: .4 });
   cadena(tono, nodo('DynamicsCompressor', { threshold: -16, ratio: 4 }), volumen, ctx.destination);
   const eco = nodo('Delay', { delayTime: PASO * 3 }), vuelta = nodo('Gain', { gain: .32 });
   cadena(eco, vuelta, eco); vuelta.connect(tono);
@@ -16,7 +16,7 @@ function pista(ctx) {
   // púa de vinilo: chispazos sueltos
   const vinilo = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), p = vinilo.getChannelData(0);
   for (let i = 0; i < p.length; i++) p[i] = r[i % r.length] * .012 + (Math.random() < .00012 ? Math.random() * .5 : 0);
-  const pua = nodo('BufferSource', { buffer: vinilo, loop: true }); cadena(pua, nodo('Gain', { gain: .1 }), tono); pua.start();
+  const pua = nodo('BufferSource', { buffer: vinilo, loop: true }); cadena(pua, nodo('Gain', { gain: .05 }), tono); pua.start();
 
   const nota = (tipo, m, t, dur, vol, corte, conEco) => {
     const o = nodo('Oscillator', { type: tipo, frequency: hz(m) }), g = nodo('Gain', { gain: 0 }), f = nodo('BiquadFilter', { type: 'lowpass', frequency: corte });
@@ -33,17 +33,19 @@ function pista(ctx) {
     o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + .12); g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.start(t); o.stop(t + .3);
   };
 
-  // Fa, Mi m, Re m, Do / Fa, Mi m, La m, Sol: bajo + acorde
-  const ACORDES = [[41, 57, 60, 64], [40, 55, 59, 62], [38, 57, 60, 65], [36, 55, 59, 64], [41, 57, 60, 64], [40, 55, 59, 62], [45, 55, 60, 64], [43, 55, 59, 62]];
+  // Do mayor, luminoso: Do, Fa, Do, Sol / Fa, Do, Sol, Do. Bajo + acorde
+  const ACORDES = [[36, 60, 64, 67], [41, 60, 65, 69], [36, 60, 64, 67], [43, 59, 62, 67], [41, 60, 65, 69], [36, 60, 64, 67], [43, 59, 62, 67], [36, 60, 64, 69]];
   const MELODIA = [
-    [[0, 76, 3], [4, 72, 2], [6, 69, 4]], [[0, 74, 3], [4, 71, 2], [6, 67, 6]], [[0, 72, 3], [4, 69, 2], [6, 65, 4], [12, 69, 3]], [[0, 67, 8]],
-    [[0, 69, 2], [2, 72, 2], [4, 76, 4], [10, 77, 2], [12, 76, 3]], [[0, 74, 4], [6, 71, 2], [8, 67, 6]], [[0, 72, 3], [4, 76, 2], [6, 79, 6]], [[0, 74, 10]]];
+    [[0, 76, 2], [2, 79, 2], [4, 81, 2], [6, 79, 3], [10, 76, 2], [12, 79, 3]], [[0, 81, 2], [2, 84, 2], [4, 81, 2], [6, 79, 4], [12, 77, 2], [14, 79, 2]],
+    [[0, 76, 2], [2, 79, 2], [4, 84, 4], [10, 79, 2], [12, 76, 3]], [[0, 74, 2], [2, 76, 2], [4, 79, 6], [12, 74, 2], [14, 76, 2]],
+    [[0, 77, 2], [2, 81, 2], [4, 84, 2], [6, 81, 3], [10, 79, 2], [12, 77, 3]], [[0, 76, 2], [2, 79, 2], [4, 76, 2], [6, 72, 4], [12, 74, 2], [14, 76, 2]],
+    [[0, 79, 3], [4, 83, 2], [6, 86, 3], [10, 83, 2], [12, 79, 3]], [[0, 84, 3], [4, 79, 2], [6, 76, 2], [8, 84, 6]]];
 
   const paso = (n, t, calma) => {
     const c = n % 16, compas = Math.floor(n / 16) % 16, a = ACORDES[compas % 8], [bajo, ...notas] = a;
     if (c % 2) t += .035;
-    if (c === 0 || c === 10) notas.forEach((m, i) => nota('triangle', m, t + i * .018, PASO * (c ? 5 : 9), .085, 1500));
-    if (c === 0) nota('triangle', bajo, t, PASO * 6, .3, 420); if (c === 8) nota('triangle', bajo + (compas % 2 ? 7 : 12), t, PASO * 4, .2, 420);
+    if ([0, 6, 12].includes(c)) notas.forEach((m, i) => nota('triangle', m, t + i * .012, PASO * (c ? 3 : 5), .08, 2100));
+    if (c === 0) nota('triangle', bajo, t, PASO * 6, .3, 420); if (c === 8) nota('triangle', bajo + 7, t, PASO * 3, .22, 420); if (c === 12) nota('triangle', bajo + 12, t, PASO * 3, .18, 420);
     if (compas < 8) MELODIA[compas].forEach(([d, m, l]) => { if (d === c) nota('square', m, t, PASO * l, .04, 2600, true); });
     else if (c % 2 === 0) nota('square', notas[[0, 1, 2, 1][c / 2 % 4]] + 12, t, PASO * 1.6, .024, 2200, true);
     if (calma) return; // en la pandemia se corta la batería
@@ -64,7 +66,7 @@ function pista(ctx) {
   const agendar = () => {
     if (!sonando || ctx.state !== 'running') return;
     const c = encierro.getBoundingClientRect(), calma = c.top < innerHeight / 2 && c.bottom > innerHeight / 2;
-    m.tono.frequency.setTargetAtTime(calma ? 700 : 5200, ctx.currentTime, .6);
+    m.tono.frequency.setTargetAtTime(calma ? 900 : 6500, ctx.currentTime, .6);
     if (sig < ctx.currentTime) sig = ctx.currentTime + .06;
     while (sig < ctx.currentTime + .4) { m.paso(n++, sig, calma); sig += PASO; }
   };
@@ -73,7 +75,7 @@ function pista(ctx) {
     sonando = si; boton.setAttribute('aria-pressed', si); boton.title = si ? 'Apagar la música' : 'Poner música';
     if (!ctx) return;
     if (si) ctx.resume();
-    m.volumen.gain.setTargetAtTime(si ? .55 : 0, ctx.currentTime, si ? .5 : .07);
+    m.volumen.gain.setTargetAtTime(si ? .26 : 0, ctx.currentTime, si ? .5 : .07);
     if (!si) setTimeout(() => { if (!sonando) ctx.suspend(); }, 450);
   };
   boton.onclick = () => { poner(!sonando); guardar(sonando ? 'si' : 'no'); };

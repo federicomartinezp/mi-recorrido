@@ -8,9 +8,9 @@
   const fede = persona({ ropa: '#23262f', pantalon: '#3f5a8a', pelo: '#3b2518' });
   fede.g.add(armar().caja('#f4f4f2', .24, .6, .03, 0, .84, .2).caja(ROJO, .5, .62, .24, 0, .82, -.31).caja('#b83120', .36, .26, .08, 0, .88, -.46).malla());
   fede.cabeza.add(armar().caja('#a87a5b', .53, .12, .02, 0, 0, .24).caja('#7a3b2c', .18, .04, .02, 0, .08, .255).caja('#3b2518', .4, .1, .12, .05, .5, .2).malla());
-  // lentes de marco oscuro: dos aros, puente y patillas
-  const lentes = armar().caja(NEGRO, .06, .03, .02, 0, .28, .255).caja(NEGRO, .02, .035, .3, -.265, .27, .13).caja(NEGRO, .02, .035, .3, .265, .27, .13);
-  for (const X of [-.14, .14]) lentes.caja(NEGRO, .25, .22, .02, X, .15, .255).caja('#eef7fc', .2, .17, .02, X, .175, .262).caja(NEGRO, .06, .08, .015, X, .215, .272);
+  // lentes sutiles: solo un marco fino, sin cristales, y las patillas
+  const MARCO = '#94694f', lentes = armar().caja(MARCO, .07, .014, .012, 0, .275, .25);
+  for (const l of [-1, 1]) lentes.caja(MARCO, .19, .016, .012, l * .125, .335, .25).caja(MARCO, .19, .016, .012, l * .125, .175, .25).caja(MARCO, .016, .17, .012, l * .038, .178, .25).caja(MARCO, .016, .17, .012, l * .212, .178, .25).caja(MARCO, .01, .016, .26, l * .264, .3, .12);
   fede.cabeza.add(lentes.malla());
   const birrete = armar().caja(NEGRO, .56, .16, .54, 0, .56, 0).caja(NEGRO, .95, .06, .95, 0, .72, 0, .785).caja(AMARILLO, .04, .34, .04, .5, .42, .3).malla(); fede.cabeza.add(birrete);
   const diploma = armar().geo(new THREE.CylinderGeometry(.09, .09, .6, 10), '#fff', 0, -.6, .1, 0, 0, 1.57).geo(new THREE.CylinderGeometry(.1, .1, .1, 10), ROJO, 0, -.6, .1, 0, 0, 1.57).malla(); fede.bd.add(diploma);
@@ -22,7 +22,7 @@
   const pasos = [[0, -10, -1.7, 'p', .6], [.3, -10, -1.7, 'p', .6], [.4, -10, .1, 'p', 0], [1, 4.9, .1, 'p', 2.2], [1.45, 4.9, .1, 'p', 2.2], [1.62, 10, .1, 'p', 0], [1.98, 10, 8, 'p', 2], [2.45, 10, 8, 'p', 2],
     [2.62, 19.5, 8, 'b'], [2.93, 46, 8, 'p'], [3.04, 56, 8, 'p', 2.5], [3.5, 56, 8, 'p', 2.5], [3.68, 71, 8, 'b'], [3.95, 94, 8, 'p']];
   ESTACIONES.forEach((n, k) => pasos.push([estT(k), estX(k) + .4, 7, 'p', .5], [estT(k) + .08, estX(k) + .4, 7, 'p', .5]));
-  pasos.push([4.86, 139, 8, 'b'], [4.96, 149, 8, 'p'], [5.05, 158.2, 6.6, 'p', .5], [5.24, 158.2, 6.6, 'p', .5], [5.32, 167, 10, 'p', 2.4], [5.54, 167, 10, 'p', 2.4], [5.6, 169.6, 5.6, 'p'], [5.67, 166.8, 4.4, 'c']);
+  pasos.push([4.86, 139, 8, 'b'], [4.96, 149, 8, 'p'], [5.05, 158.2, 6.6, 'p', .5], [5.24, 158.2, 6.6, 'p', .5], [5.32, 165.9, 9.8, 'p', 2.2], [5.53, 165.9, 9.8, 'p', 2.2], [5.57, 170.9, 10.2, 'p'], [5.605, 170.9, 6, 'p'], [5.63, 169.4, 5.4, 'p'], [5.67, 166.8, 4.4, 'c']);
   pasos.push([8.94, PIN.x, Z2, 'p', .785], [9.5, PIN.x, Z2, 'b'], [9.9, 214, Z2, 'p'], [10.05, GRANJA + 1, Z2 + .3, 'p', .4], [10.72, GRANJA + 1, Z2 + .3, 'p', .4],
     [10.97, TALLER - .6, 99.1, 'p', 2.7], [11.56, TALLER - .6, 99.1, 'p', 2.7], [11.66, 256, Z2, 'b'], [11.9, 274.5, Z2, 'p'], [11.98, CASA + 1.6, Z2, 'p'], [12.05, CASA, 93.2, 'p', 2.75], [12.68, CASA, 93.2, 'p', 2.75], [12.75, CASA + 1.6, Z2, 'p'], [12.8, 296, Z2, 'a'], [12.97, 344, Z2, 'p'], [13.02, HOGAR + 1.6, Z2, 'p'], [13.05, HOGAR, 96.4, 'p', 2.75], [13.6, HOGAR, 96.4, 'p', 2.75], [13.66, HOGAR + 1.6, Z2, 'p']);
   ESCUELAS.forEach((x, k) => pasos.push([14.02 + k * .27, x + .3, 98.6, 'p', .5], [14.2 + k * .27, x + .3, 98.6, 'p', .5]));

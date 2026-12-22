@@ -238,6 +238,10 @@ const nene = i => persona({ bata: true, ropa: '#ffffff', pantalon: ['#2f45e0', '
   pon(cartel('EDUCAR', 5, 1, AZUL, '#ffffff'), 158, 3.6, -3.42);
   for (const [x, z] of [[149, -2], [168, -7], [171, -4], [176.6, -6], [149, 14], [156, 15], [164, 15], [168.5, 14.6]]) d.arbol(x, z, z > 0 ? .8 : 1.15, azar() < .5 ? '#3f9d5c' : '#57b06f');
   setStop(d, 168.2, 7.6, t => rampa(5.28, 5.33, t));
+  // el nene que anima: subido a un banquito, mueve el muñeco cuadro por cuadro
+  d.caja(AMARILLO, .8, .34, .8, 166, 0, 7.9);
+  const anima = nene(3); pon(anima.g, 166, .34, 7.9, 1.5);
+  animar.push((t, s) => { const c = t > 5.3 ? Math.floor(s * 6) % 3 : 0; anima.bd.rotation.x = -1.5 - (c === 1 ? .35 : 0); anima.bi.rotation.x = -1.15 + (c === 2 ? .3 : 0); anima.cabeza.rotation.y = Math.sin(s * .9) > .6 ? -.9 : 0; anima.cabeza.rotation.x = .12; });
   // chicos probando cosas
   const v2 = nene(2); lentes(v2); pon(v2.g, 155, 0, 7.6, .6);
   const mira = [nene(1), nene(3), nene(4)]; mira.forEach((n, i) => pon(n.g, 160.6 + i * 1.05, 0, 6.2, Math.PI + (i - 1) * .2));
