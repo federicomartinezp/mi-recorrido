@@ -28,7 +28,7 @@ section{padding-bottom:28px;height:calc(var(--alto)*1vh);height:calc(var(--alto)
 .portada{position:sticky;top:0;height:100vh;height:100svh;max-width:460px;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-bottom:12vh}
 h1{font-size:clamp(40px,5.4vw,68px);line-height:1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .portada p{font-size:18px;max-width:38ch}
-.portada .baja{display:flex;align-items:center;gap:8px;font-weight:700}
+.portada .baja{font-size:18px;align-self:flex-start;min-height:44px;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:700}
 .baja svg{animation:baja 1.6s ease-in-out infinite}
 @keyframes baja{50%{transform:translateY(5px)}}
 

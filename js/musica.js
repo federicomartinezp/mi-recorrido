@@ -58,8 +58,8 @@ function pista(ctx) {
   const boton = document.querySelector('#musica'), encierro = document.querySelector('#pandemia'), Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) { boton.remove(); return; }
   let ctx, m, n = 0, sig = 0, sonando = false;
-  const guardar = v => { try { localStorage.setItem('musica', v); } catch (e) {} };
-  const apagada = () => { try { return localStorage.getItem('musica') === 'no'; } catch (e) { return false; } };
+  const guardar = v => { try { sessionStorage.setItem('musica', v); } catch (e) {} };
+  const apagada = () => { try { return sessionStorage.getItem('musica') === 'no'; } catch (e) { return false; } };
 
   const agendar = () => {
     if (!sonando || ctx.state !== 'running') return;
@@ -76,11 +76,11 @@ function pista(ctx) {
     m.volumen.gain.setTargetAtTime(si ? .55 : 0, ctx.currentTime, si ? .5 : .07);
     if (!si) setTimeout(() => { if (!sonando) ctx.suspend(); }, 450);
   };
-  boton.onclick = () => { quitar(); poner(!sonando); guardar(sonando ? 'si' : 'no'); };
+  boton.onclick = () => { poner(!sonando); guardar(sonando ? 'si' : 'no'); };
 
-  // Los navegadores no dejan sonar nada hasta el primer toque: ahí arranca, salvo que la hayan apagado antes
-  const primero = e => { if (boton.contains(e.target) || ['Tab', 'Escape'].includes(e.key)) return; quitar(); poner(true); };
-  const quitar = () => ['click', 'keydown'].forEach(x => removeEventListener(x, primero));
-  if (!apagada()) ['click', 'keydown'].forEach(x => addEventListener(x, primero));
+  // Arranca activa. Si el navegador la frena hasta que haya un gesto, se suelta con el primero que acepte
+  const GESTOS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown', 'wheel'];
+  const soltar = e => { if (boton.contains(e.target)) return; if (sonando && ctx.state !== 'running') ctx.resume(); if (ctx && ctx.state === 'running') GESTOS.forEach(x => removeEventListener(x, soltar)); };
+  if (!apagada()) { GESTOS.forEach(x => addEventListener(x, soltar, { passive: true })); poner(true); }
   document.addEventListener('visibilitychange', () => { if (sonando) document.hidden ? ctx.suspend() : ctx.resume(); });
 })();

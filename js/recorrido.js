@@ -8,6 +8,10 @@
   const fede = persona({ ropa: '#23262f', pantalon: '#3f5a8a', pelo: '#3b2518' });
   fede.g.add(armar().caja('#f4f4f2', .24, .6, .03, 0, .84, .2).caja(ROJO, .5, .62, .24, 0, .82, -.31).caja('#b83120', .36, .26, .08, 0, .88, -.46).malla());
   fede.cabeza.add(armar().caja('#a87a5b', .53, .12, .02, 0, 0, .24).caja('#7a3b2c', .18, .04, .02, 0, .08, .255).caja('#3b2518', .4, .1, .12, .05, .5, .2).malla());
+  // lentes de marco oscuro: dos aros, puente y patillas
+  const lentes = armar().caja(NEGRO, .06, .03, .02, 0, .28, .255).caja(NEGRO, .02, .035, .3, -.265, .27, .13).caja(NEGRO, .02, .035, .3, .265, .27, .13);
+  for (const X of [-.14, .14]) lentes.caja(NEGRO, .25, .22, .02, X, .15, .255).caja('#eef7fc', .2, .17, .02, X, .175, .262).caja(NEGRO, .06, .08, .015, X, .215, .272);
+  fede.cabeza.add(lentes.malla());
   const birrete = armar().caja(NEGRO, .56, .16, .54, 0, .56, 0).caja(NEGRO, .95, .06, .95, 0, .72, 0, .785).caja(AMARILLO, .04, .34, .04, .5, .42, .3).malla(); fede.cabeza.add(birrete);
   const diploma = armar().geo(new THREE.CylinderGeometry(.09, .09, .6, 10), '#fff', 0, -.6, .1, 0, 0, 1.57).geo(new THREE.CylinderGeometry(.1, .1, .1, 10), ROJO, 0, -.6, .1, 0, 0, 1.57).malla(); fede.bd.add(diploma);
   const camara = armar().caja(NEGRO, .34, .36, .85, .3, 1.5, .3).geo(new THREE.CylinderGeometry(.17, .13, .32, 12), '#565a6e', .3, 1.68, .86, 1.57).caja('#565a6e', .08, .1, .5, .3, 1.9, .25).bola(ROJO, .05, .3, 1.9, .7).malla(); fede.g.add(camara);
